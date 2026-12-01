@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <style>
+        body {
+            background-image: url("background.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            height: 100vh;
+            justify-content: center;
+            align-items:center;
+            display: flex;
+        
+        }
+        #outerDiv{
+            background-color: white ;
+            width: 50%;
+            height: 20%;
+            max-width: 350px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 10px gray;
+            margin: auto;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center ;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        #jumpscareVideo {
+            display: none;
+            position: fixed;
+            top: 0; /* ADD THIS */
+            left: 0; /* ADD THIS */
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover; /* ADD THIS - removes black bars */
+            z-index: 999; /* ADD THIS - makes it go on top of everything */
+            background: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="outerDiv">
+        
+        <div id="innerDiv" onclick="growHeart()">
+            💗
+        </div>
+        <p style="color: gray; font-size: 10px;">tap heart</p>
+        
+    </div>
+    
+    <video id="jumpscareVideo" src="scary.mp4">Booh</video>
+    
+    <script>
+        
+        let tapCount = 0
+        function growHeart() {
+            tapCount++;
+            let mainHeart = document.getElementById("innerDiv");
+
+            let size = 1 + (tapCount * 0.9);
+
+            mainHeart.style.transform = `scale(${size})`;
+            
+            if (tapCount >= 5) {
+            jumpScare();
+            }
+        }
+        function jumpScare(){
+            let video = document.getElementById("jumpscareVideo");
+            video.style.display = "block";
+            video.play();
+        }
+        
+   
+    </script>
+</body>
+</html>
